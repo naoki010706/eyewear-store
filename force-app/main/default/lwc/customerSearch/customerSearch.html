@@ -1,0 +1,42 @@
+<template>
+    <lightning-card title="顧客検索" icon-name="action:search">
+        <div class="slds-p-around_medium">
+            <div class="slds-grid slds-wrap slds-gutters">
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-input label="名前" placeholder="姓・名・カナ" value={name} data-field="name" onchange={handleInput} onkeyup={handleKeyUp}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3">
+                    <lightning-input label="電話番号" placeholder="090-xxxx-xxxx" value={phone} data-field="phone" onchange={handleInput} onkeyup={handleKeyUp}></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3 slds-p-top_small">
+                    <lightning-radio-group label="検索条件" options={logicalOptions} value={logicalOp} onchange={handleLogicalChange} type="radio"></lightning-radio-group>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-p-top_small">
+                    <lightning-button label="検索" variant="brand" onclick={handleSearch} disabled={isLoading}></lightning-button>
+                </div>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="検索中..."></lightning-spinner>
+            </template>
+
+            <template if:true={hasResults}>
+                <p class="slds-m-top_medium slds-text-color_weak">{resultCount}</p>
+                <lightning-datatable
+                    data={results}
+                    columns={columns}
+                    key-field="Id"
+
+                    onsort={handleSort}
+                    sort-field={sortField}
+                    sort-direction={sortDir}
+                    hide-checkbox-column="true">
+                </lightning-datatable>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error slds-m-top_medium">{error}</p>
+            </template>
+        </div>
+    </lightning-card>
+</template>

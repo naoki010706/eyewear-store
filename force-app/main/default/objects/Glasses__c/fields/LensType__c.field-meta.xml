@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LensType__c</fullName>
+    <label>レンズ種類</label>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>SingleVision</fullName>
+                <label>単焦点</label>
+            </value>
+            <value>
+                <fullName>Progressive</fullName>
+                <label>遠近両用</label>
+            </value>
+            <value>
+                <fullName>Bifocal</fullName>
+                <label>二重焦点</label>
+            </value>
+            <value>
+                <fullName>NearIntermediate</fullName>
+                <label>中近</label>
+            </value>
+            <value>
+                <fullName>Computer</fullName>
+                <label>パソコン用</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

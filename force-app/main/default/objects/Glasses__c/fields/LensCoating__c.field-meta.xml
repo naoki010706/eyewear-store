@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LensCoating__c</fullName>
+    <label>コーティング</label>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>None</fullName>
+                <label>なし</label>
+            </value>
+            <value>
+                <fullName>Standard</fullName>
+                <label>標準</label>
+            </value>
+            <value>
+                <fullName>BlueCut</fullName>
+                <label>ブルーライトカット</label>
+            </value>
+            <value>
+                <fullName>AntiReflective</fullName>
+                <label>反射防止</label>
+            </value>
+            <value>
+                <fullName>UVProtection</fullName>
+                <label>UVカット</label>
+            </value>
+            <value>
+                <fullName>Mirror</fullName>
+                <label>ミラー</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

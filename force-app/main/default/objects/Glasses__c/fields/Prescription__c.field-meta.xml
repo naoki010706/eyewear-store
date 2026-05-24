@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Prescription__c</fullName>
+    <label>処方箋</label>
+    <type>Lookup</type>
+    <referenceTo>Prescription__c</referenceTo>
+    <relationshipName>GlassesPrescriptions</relationshipName>
+</CustomField>

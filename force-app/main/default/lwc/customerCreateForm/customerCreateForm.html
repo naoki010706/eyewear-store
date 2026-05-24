@@ -1,0 +1,157 @@
+<template>
+    <lightning-card title="新規顧客 一括登録" icon-name="action:new_account">
+        <div class="slds-p-around_medium">
+            <template if:true={message}>
+                <lightning-layout>
+                    <lightning-layout-item>
+                        <p class={messageClass}>{message}</p>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+
+            <lightning-accordion active-section-name="customerSection">
+                <lightning-accordion-section name="customerSection" label="顧客情報">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="姓" value={customer.LastName__c} data-section="customer" data-field="LastName__c" onchange={handleInput} required></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="名" value={customer.FirstName__c} data-section="customer" data-field="FirstName__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="姓（カナ）" value={customer.LastNameKana__c} data-section="customer" data-field="LastNameKana__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="名（カナ）" value={customer.FirstNameKana__c} data-section="customer" data-field="FirstNameKana__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="電話番号" type="tel" value={customer.Phone__c} data-section="customer" data-field="Phone__c" onchange={handleInput} required></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="メールアドレス" type="email" value={customer.Email__c} data-section="customer" data-field="Email__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="生年月日" type="date" value={customer.BirthDate__c} data-section="customer" data-field="BirthDate__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-combobox label="性別" value={customer.Gender__c} data-section="customer" data-field="Gender__c" options={genderOptions} onchange={handleInput}></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="郵便番号" value={customer.PostalCode__c} data-section="customer" data-field="PostalCode__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-textarea label="住所" value={customer.Address__c} data-section="customer" data-field="Address__c" onchange={handleInput}></lightning-textarea>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-p-around_xx-small">
+                            <lightning-textarea label="備考" value={customer.Notes__c} data-section="customer" data-field="Notes__c" onchange={handleInput}></lightning-textarea>
+                        </div>
+                    </div>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="prescriptionSection" label="処方箋（任意）">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="処方日" type="date" value={prescription.PrescriptionDate__c} data-section="prescription" data-field="PrescriptionDate__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="眼科医" value={prescription.EyeDoctor__c} data-section="prescription" data-field="EyeDoctor__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="右 球面度数(S)" type="number" step="0.25" value={prescription.RightSphere__c} data-section="prescription" data-field="RightSphere__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="右 乱視度数(C)" type="number" step="0.25" value={prescription.RightCylinder__c} data-section="prescription" data-field="RightCylinder__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="右 乱視軸(A)" type="number" value={prescription.RightAxis__c} data-section="prescription" data-field="RightAxis__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="左 球面度数(S)" type="number" step="0.25" value={prescription.LeftSphere__c} data-section="prescription" data-field="LeftSphere__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="左 乱視度数(C)" type="number" step="0.25" value={prescription.LeftCylinder__c} data-section="prescription" data-field="LeftCylinder__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="左 乱視軸(A)" type="number" value={prescription.LeftAxis__c} data-section="prescription" data-field="LeftAxis__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="加入度数(ADD)" type="number" step="0.25" value={prescription.AddPower__c} data-section="prescription" data-field="AddPower__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="右PD(mm)" type="number" step="0.5" value={prescription.RightPD__c} data-section="prescription" data-field="RightPD__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="左PD(mm)" type="number" step="0.5" value={prescription.LeftPD__c} data-section="prescription" data-field="LeftPD__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-p-around_xx-small">
+                            <lightning-textarea label="備考" value={prescription.Notes__c} data-section="prescription" data-field="Notes__c" onchange={handleInput}></lightning-textarea>
+                        </div>
+                    </div>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="glassesSection" label="眼鏡（任意）">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="フレームブランド" value={glasses.FrameBrand__c} data-section="glasses" data-field="FrameBrand__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="フレームモデル" value={glasses.FrameModel__c} data-section="glasses" data-field="FrameModel__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="フレームカラー" value={glasses.FrameColor__c} data-section="glasses" data-field="FrameColor__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-combobox label="レンズ種類" value={glasses.LensType__c} data-section="glasses" data-field="LensType__c" options={lensTypeOptions} onchange={handleInput}></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="レンズメーカー" value={glasses.LensBrand__c} data-section="glasses" data-field="LensBrand__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-combobox label="コーティング" value={glasses.LensCoating__c} data-section="glasses" data-field="LensCoating__c" options={coatingOptions} onchange={handleInput}></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="購入日" type="date" value={glasses.PurchaseDate__c} data-section="glasses" data-field="PurchaseDate__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-input label="価格" type="number" value={glasses.Price__c} data-section="glasses" data-field="Price__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-3 slds-p-around_xx-small">
+                            <lightning-combobox label="ステータス" value={glasses.Status__c} data-section="glasses" data-field="Status__c" options={statusOptions} onchange={handleInput}></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-p-around_xx-small">
+                            <lightning-textarea label="備考" value={glasses.Notes__c} data-section="glasses" data-field="Notes__c" onchange={handleInput}></lightning-textarea>
+                        </div>
+                    </div>
+                </lightning-accordion-section>
+
+                <lightning-accordion-section name="visitSection" label="来店（任意）">
+                    <div class="slds-grid slds-wrap">
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="来店日時" type="datetime" value={visit.VisitDate__c} data-section="visit" data-field="VisitDate__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-combobox label="来店目的" value={visit.Purpose__c} data-section="visit" data-field="Purpose__c" options={purposeOptions} onchange={handleInput}></lightning-combobox>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="担当者" value={visit.StaffName__c} data-section="visit" data-field="StaffName__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="お会計金額" type="number" value={visit.Amount__c} data-section="visit" data-field="Amount__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-2 slds-p-around_xx-small">
+                            <lightning-input label="次回来店予定日" type="date" value={visit.NextVisitDate__c} data-section="visit" data-field="NextVisitDate__c" onchange={handleInput}></lightning-input>
+                        </div>
+                        <div class="slds-col slds-size_1-of-1 slds-p-around_xx-small">
+                            <lightning-textarea label="対応内容" value={visit.Notes__c} data-section="visit" data-field="Notes__c" onchange={handleInput}></lightning-textarea>
+                        </div>
+                    </div>
+                </lightning-accordion-section>
+            </lightning-accordion>
+
+            <div class="slds-m-top_medium slds-grid slds-grid_align-center">
+                <lightning-button label="保存" variant="brand" onclick={handleSave} disabled={isLoading}></lightning-button>
+                <lightning-button label="リセット" variant="neutral" onclick={handleReset} class="slds-m-left_small"></lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+</template>

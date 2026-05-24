@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>処方箋</label>
+    <pluralLabel>処方箋</pluralLabel>
+    <nameField>
+        <label>処方箋番号</label>
+        <type>AutoNumber</type>
+        <displayFormat>RX-{0000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ControlledByParent</sharingModel>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+</CustomObject>

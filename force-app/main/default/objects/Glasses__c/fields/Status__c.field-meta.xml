@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Status__c</fullName>
+    <label>ステータス</label>
+    <type>Picklist</type>
+    <valueSet>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Active</fullName>
+                <label>使用中</label>
+            </value>
+            <value>
+                <fullName>Spare</fullName>
+                <label>予備</label>
+            </value>
+            <value>
+                <fullName>Repair</fullName>
+                <label>修理中</label>
+            </value>
+            <value>
+                <fullName>Disposed</fullName>
+                <label>廃棄</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

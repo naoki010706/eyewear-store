@@ -1,0 +1,62 @@
+<template>
+    <lightning-card title="顧客情報" icon-name="standard:user">
+        <template if:true={data}>
+            <div class="slds-p-around_medium">
+                <div class="slds-grid slds-wrap">
+                    <div class="slds-col slds-size_1-of-2">
+                        <p><strong>お名前:</strong> {customer.LastName__c} {customer.FirstName__c}</p>
+                        <p><strong>フリガナ:</strong> {customer.LastNameKana__c} {customer.FirstNameKana__c}</p>
+                        <p><strong>電話番号:</strong> {customer.Phone__c}</p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2">
+                        <p><strong>メール:</strong> {customer.Email__c}</p>
+                        <p><strong>生年月日:</strong> {customer.BirthDate__c}</p>
+                        <p><strong>性別:</strong> {genderLabel}</p>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1">
+                        <p><strong>住所:</strong> 〒{customer.PostalCode__c} {customer.Address__c}</p>
+                    </div>
+                </div>
+            </div>
+
+            <template if:true={hasPrescriptions}>
+                <lightning-card title="処方箋" icon-name="standard:answer_best">
+                    <lightning-datatable
+                        data={prescriptions}
+                        columns={prescriptionColumns}
+                        key-field="Id"
+                        hide-checkbox-column="true">
+                    </lightning-datatable>
+                </lightning-card>
+            </template>
+
+            <template if:true={hasGlasses}>
+                <lightning-card title="眼鏡" icon-name="standard:product">
+                    <lightning-datatable
+                        data={glasses}
+                        columns={glassesColumns}
+                        key-field="Id"
+                        hide-checkbox-column="true">
+                    </lightning-datatable>
+                </lightning-card>
+            </template>
+
+            <template if:true={hasVisits}>
+                <lightning-card title="来店履歴" icon-name="standard:event">
+                    <lightning-datatable
+                        data={visits}
+                        columns={visitColumns}
+                        key-field="Id"
+                        hide-checkbox-column="true">
+                    </lightning-datatable>
+                </lightning-card>
+            </template>
+        </template>
+
+        <template if:true={error}>
+            <div class="slds-p-around_medium">
+                <p>データの取得に失敗しました: {error}</p>
+            </div>
+        </template>
+    </lightning-card>
+</template>

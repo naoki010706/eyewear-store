@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>来店履歴</label>
+    <pluralLabel>来店履歴</pluralLabel>
+    <nameField>
+        <label>来店番号</label>
+        <type>AutoNumber</type>
+        <displayFormat>VISIT-{0000}</displayFormat>
+        <startingNumber>1</startingNumber>
+    </nameField>
+    <deploymentStatus>Deployed</deploymentStatus>
+    <sharingModel>ControlledByParent</sharingModel>
+    <enableFeeds>false</enableFeeds>
+    <enableHistory>true</enableHistory>
+</CustomObject>
